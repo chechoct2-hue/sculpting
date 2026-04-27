@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design System ─────────────────────────────────────────── */
+:root {
+  /* Monochrome / Grey palette */
+  --purple:       #52525B; /* Zinc 600 */
+  --purple-mid:   #71717A; /* Zinc 500 */
+  --purple-light: #A1A1AA; /* Zinc 400 */
+  --purple-pale:  #F4F4F5; /* Zinc 100 */
+  --purple-glow:  #E4E4E7; /* Zinc 200 */
+
+  /* Surfaces */
+  --deep:         #000000;
+  --mid:          #09090B;
+  --soft:         #18181B;
+
+  /* Text */
+  --white:        #FFFFFF;
+  --off-white:    #FAFAFA;
+  --cream:        #F4F4F5;
+
+  /* Legacy aliases mapped to monochrome */
+  --coral:        #A1A1AA;
+  --coral-h:      #D4D4D8;
+  --violet:       #3F3F46;
+  --violet-h:     #52525B;
+  --ink:          #000000;
+  --ink-mid:      #09090B;
+  --ink-soft:     #18181B;
+  --mint:         #F8FAFC;
+}
+
+/* ── Global Resets ─────────────────────────────────────────── */
+html {
+  scroll-behavior: auto; /* Lenis handles smooth scroll — disable native */
+}
+
+/* ── Lenis Smooth Scroll Overrides ────────────────────────── */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background: var(--deep);
+  color: var(--off-white);
+  overflow-x: hidden;
+}
+
+/* ── Unified Page Background ───────────────────────────────── */
+.page-bg {
+  background: linear-gradient(
+    175deg,
+    #18181B 0%,
+    #09090B 15%,
+    #000000 35%,
+    #000000 100%
+  );
+  background-size: 100% 100%;
+}
+
+/* ── Noise Texture Overlay ─────────────────────────────────── */
+.noise-overlay::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.04;
+}
+
+/* ── Animations ────────────────────────────────────────────── */
+@keyframes hbf1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(30px, -50px) scale(1.1); }
+  66%       { transform: translate(-20px, 20px) scale(0.9); }
+}
+@keyframes hbf2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(-30px, 50px) scale(1.15); }
+  66%       { transform: translate(20px, -20px) scale(0.85); }
+}
+@keyframes hbf3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%       { transform: translate(20px, 20px) scale(1.05); }
+}
+@keyframes bgDrift {
+  0%, 100% { background-position: 0% 50%; }
+  50%       { background-position: 100% 50%; }
+}
+@keyframes gradient {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+@keyframes layerScan {
+  0%   { top: '-2%';  opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { top: '102%'; opacity: 0; }
+}
+
+/* ── Scroll Reveal Utility ─────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Shimmer Button Effect ─────────────────────────────────── */
+.btn-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--purple) 0%,
+    var(--purple-mid) 45%,
+    var(--purple-light) 50%,
+    var(--purple-mid) 55%,
+    var(--purple) 100%
+  );
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ── Glassmorphism Card ────────────────────────────────────── */
+.glass-card {
+  background: rgba(107, 33, 168, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(168, 85, 247, 0.15);
+  border-radius: 1.5rem;
+}
+.glass-card-light {
+  background: rgba(248, 246, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.5rem;
+}
+
+/* ── Glow Utilities ────────────────────────────────────────── */
+.glow-purple {
+  box-shadow: 0 0 30px rgba(168,85,247,0.35), 0 0 60px rgba(107,33,168,0.15);
+}
+.glow-purple-sm {
+  box-shadow: 0 0 15px rgba(168,85,247,0.25);
+}
+
+/* ── Purple Grid Lines (Hero BG) ───────────────────────────── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(107,33,168,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(107,33,168,0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ── Reduced Motion ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
